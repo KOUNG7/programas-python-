@@ -10,10 +10,19 @@ class Pilha:
         del self.__pilha_lista[-1]
         return val 
 
-objeto_pilha = Pilha()
-
-objeto_pilha.push(3)
-print(objeto_pilha.pop())  
+class AdicionandoPilha(Pilha):
+    def __init__(self): 
+        Pilha.__init__(self)
+        self.__sum = 0 
+    def push(self, val): 
+        self.__sum+=val 
+        Pilha.push(self, val)
+    def pop(self): 
+        val = Pilha.pop(self)
+        self.__sum -= val 
+        return val 
+    def getsum(self): 
+        return self.__sum
 
 
 
