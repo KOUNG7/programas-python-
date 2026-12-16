@@ -15,9 +15,28 @@ class Queue():
             else: 
                 raise QueueError
 
-obj = Queue()
+class SuperQueue(Queue):
+    def __init__(self): 
+        Queue.__init__(self)    
+        self.__contador = 0       
+         
+    def put(self,val): 
+        self.__contador+=1
+        Queue.put(self,val) 
 
-obj.put(30)
-obj.put(40)
-print(obj.get())
-print(obj.get())
+    def get(self): 
+        val = Queue.get(self)    
+        self.__contador-=1 
+        return val 
+
+    def isempty(self): 
+        if self.__contador == 0: 
+            return True 
+        else: return False
+    
+        
+
+
+obj = SuperQueue() 
+obj.put(10)
+print(obj.isempty()) 
