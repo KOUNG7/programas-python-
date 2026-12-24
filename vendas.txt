@@ -1,0 +1,5 @@
+Teclado     2    150.50
+Mouse       5    80.00
+Teclado     1    150.50
+Headset     3    200.00
+Mouse       2    80.00

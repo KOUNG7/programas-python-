@@ -6,7 +6,7 @@ frequencia =[]
 
 try: 
     arquivo = open(nome_arquivo, "rt")
-    letra = arquivo.read(1).lower()
+    letra = arquivo.read().lower()
     while letra != '': 
         if letra in contadores: 
             soma = contadores.get(letra) + 1 
